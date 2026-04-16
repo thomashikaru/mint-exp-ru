@@ -6,7 +6,7 @@ class TextResponseExperiment {
         this.isStarted = false;
         this.userId = null;
         this.EXPERIMENT_ID = 274;
-        this.COMPLETION_CODE = 'C8444JFR';
+        this.COMPLETION_CODE = 'C164G15E';
         this.sessionStart = null;
         this.sessionEnd = null;
         this.listId = this.getListIdFromUrl();
