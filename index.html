@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра на понимание языка</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Игра на понимание языка</h1>
+            <p class="instructions">Внимательно прочитайте каждый текст и постарайтесь понять, что означает предложение. Оно на языке, родственном английскому, поэтому некоторые слова могут быть похожи.</p>
+        </header>
+
+        <main>
+            <div id="experiment-container">
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="screen active">
+                    <h2>Добро пожаловать в игру на понимание языка</h2>
+                    <p>В этой игре вы будете читать короткие тексты на другом языке и пытаться их расшифровать. Язык родственен русскому, но это не русский.</p>
+                    <p>Всего текстов: <span id="total-texts">0</span></p>
+                    
+                    <div class="user-id-section">
+                        <label for="user-id-input">Введите ваш идентификатор Prolific:</label>
+                        <input type="text" id="user-id-input" placeholder="Идентификатор Prolific" required>
+                        <div class="error-message" id="user-id-error"></div>
+                    </div>
+                    
+                    <button id="start-btn" class="btn btn-primary" disabled>Начать</button>
+                </div>
+
+                <!-- Consent Screen -->
+                <div id="consent-screen" class="screen">
+                    <h2>Информированное согласие</h2>
+                    <div class="consent-text">
+                        <p>Это исследование изучает, как люди понимают письменный текст на незнакомом языке. Участие добровольное. Вы можете в любой момент прекратить участие без негативных последствий.</p>
+                        <p>Ваши ответы будут записаны анонимно и используются только в научных целях. Данные этого исследования могут быть представлены на конференциях или опубликованы в научных журналах. По вопросам обращайтесь к исследователю через Prolific.</p>
+                    </div>
+                    <div class="consent-checkbox-section">
+                        <label class="consent-checkbox-label">
+                            <input type="checkbox" id="consent-checkbox">
+                            <span>Я прочитал(а) информацию выше и добровольно соглашаюсь участвовать в этом исследовании.</span>
+                        </label>
+                    </div>
+                    <button id="consent-continue-btn" class="btn btn-primary" disabled>Продолжить</button>
+                </div>
+
+                <!-- AI Policy Screen -->
+                <div id="ai-policy-screen" class="screen">
+                    <h2>Правила по использованию ИИ</h2>
+                    <div class="policy-text">
+                        <p><strong>В ходе этого исследования запрещено использовать ИИ.</strong> Не используйте ChatGPT, средства перевода и любую другую помощь на основе ИИ.</p>
+                        <p>Нас интересует <em>ваше</em> мышление — как вы естественным образом пытаетесь понять тексты. Весь эксперимент занимает менее 5 минут, и в этой задаче использование ИИ не даёт преимущества.</p>
+                        <p><strong>Не переключайтесь на другую вкладку и не покидайте это окно во время эксперимента.</strong> Переключение вкладки приведёт к автоматическому завершению исследования, и ваши ответы не будут сохранены.</p>
+                    </div>
+                    <div class="consent-checkbox-section">
+                        <label class="consent-checkbox-label">
+                            <input type="checkbox" id="ai-policy-checkbox">
+                            <span>Я обязуюсь не использовать ИИ и средства перевода в ходе этого исследования.</span>
+                        </label>
+                    </div>
+                    <button id="ai-policy-continue-btn" class="btn btn-primary" disabled>Понятно, продолжить</button>
+                </div>
+
+                <!-- Experiment Screen -->
+                <div id="experiment-screen" class="screen">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                        <span class="progress-text" id="progress-text">0 / 0</span>
+                    </div>
+
+                    <div class="text-display">
+                        <h3>Текст <span id="current-text-number">1</span></h3>
+                        <div class="text-content" id="text-content">
+                            <!-- Text content will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="response-section">
+                        <label for="response-textarea">Ваш ответ:</label>
+                        <textarea 
+                            id="response-textarea" 
+                            placeholder="Как вы думаете, что означает текст? Постарайтесь угадать. Регистр букв не важен."
+                            rows="2"
+                        ></textarea>
+                        <div class="error-message" id="response-length-error"></div>
+                        <div class="response-actions">
+                            <button id="next-btn" class="btn btn-primary" disabled>Далее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completion Screen -->
+                <div id="completion-screen" class="screen">
+                    <h2>Спасибо!</h2>
+                    <p>Вы завершили эксперимент. Ваши ответы сохранены; теперь можно закрыть это окно.</p>
+                    
+                    <div class="completion-code-section">
+                        <h3>Ваш код завершения:</h3>
+                        <div class="completion-code" id="completion-code">ABC123XYZ</div>
+                    </div>
+                    
+                    <div class="completion-feedback-section">
+                        <label for="feedback-textarea">Здесь вы можете оставить комментарий или отзыв.</label>
+                        <textarea id="feedback-textarea" rows="3" placeholder="Комментарий (необязательно)…"></textarea>
+                        <button id="feedback-submit-btn" class="btn btn-secondary">Отправить отзыв</button>
+                        <span class="feedback-sent-msg" id="feedback-sent-msg"></span>
+                    </div>
+                    
+                    <button id="download-btn" class="btn btn-secondary">Скачать результаты</button>
+                </div>
+
+                <!-- Terminated Screen (tab switch during experiment) -->
+                <div id="terminated-screen" class="screen">
+                    <h2>Эксперимент прерван</h2>
+                    <p>Вы переключились на другую вкладку во время эксперимента. Как было указано в инструкциях, это приводит к завершению исследования. Ваши ответы не были сохранены. Пожалуйста, верните задание на Prolific.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="experiment.js"></script>
+</body>
+</html>
